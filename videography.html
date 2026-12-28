@@ -8,22 +8,56 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="icon" type="image/jpeg" href="Alens-Studio-Logo1.jpg">
+    <style>
+        .videography-page .portfolio-cover { pointer-events: none; }
+        .background-video-toggle {
+            position: absolute; right: 18px; bottom: 16px;
+            color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.7);
+            padding: 8px 13px; font: 500 12px var(--font-sans); cursor: pointer;
+            border-radius: 2px; z-index: 1;
+        }
+        .background-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    </style>
     <script src="portfolio.js" defer></script>
 </head>
-<body class="portfolio-page">
+<body class="portfolio-page videography-page">
     <header class="portfolio-header">
         <a href="index.html" class="logo">Alens Studio<span>Wedding Photography &amp; Films</span></a>
         <a class="portfolio-back" href="index.html#services">&larr; Back to Services</a>
     </header>
     <main>
-        <!-- ADD YOUR COVER PHOTO HERE: replace the src with your own cover image. -->
+        <!-- VIDEOGRAPHY BACKGROUND VIDEO: replace the source and poster here to change the banner. -->
         <section class="portfolio-hero">
-            <img class="portfolio-cover" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="">
+            <video class="portfolio-cover" id="videography-bg" autoplay muted loop playsinline preload="metadata"
+                poster="videos/videography-background.jpg" aria-hidden="true">
+                <source src="videos/videography-background.mp4" type="video/mp4">
+            </video>
             <div class="portfolio-hero-text">
                 <h1>Videography, Modelling &amp; Promo Reels</h1>
                 <p>Wedding films, modelling portfolios and creative short-form videos.</p>
             </div>
+            <button type="button" class="background-video-toggle" id="videography-bg-toggle" aria-controls="videography-bg" hidden>Pause video</button>
         </section>
+        <script>
+            (() => {
+                const video = document.getElementById('videography-bg');
+                const toggle = document.getElementById('videography-bg-toggle');
+                if (!video || !toggle) return;
+                const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                video.muted = true;
+                function sync() { toggle.textContent = video.paused ? 'Play video' : 'Pause video'; }
+                function play() { video.play().catch(sync); }
+                video.addEventListener('play', sync);
+                video.addEventListener('pause', sync);
+                video.addEventListener('error', () => { toggle.hidden = true; });
+                toggle.addEventListener('click', () => { if (video.paused) play(); else video.pause(); });
+                if (motion.matches) { video.removeAttribute('autoplay'); video.pause(); }
+                else play();
+                if (motion.addEventListener) motion.addEventListener('change', e => { if (e.matches) video.pause(); });
+                toggle.hidden = false;
+                sync();
+            })();
+        </script>
         <nav class="portfolio-tabs" aria-label="Portfolio categories">
             <a href="photography.html">Photography</a>
             <a href="videography.html" aria-current="page">Films &amp; Reels</a>
