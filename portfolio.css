@@ -1,0 +1,47 @@
+/* Shared styling for the three portfolio pages. */
+.portfolio-page { min-width: 0; }
+.portfolio-header { position: sticky; gap: 20px; padding: 18px 8%; }
+.portfolio-back { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+.portfolio-back:hover, .portfolio-tabs a:hover { color: #8b682c; }
+.portfolio-hero { position: relative; min-height: clamp(260px, 40vw, 440px); display: grid; place-items: center; padding: 40px 6%; color: #fff; text-align: center; isolation: isolate; }
+.portfolio-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.portfolio-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.38)); z-index: -1; }
+.portfolio-hero-text { max-width: 850px; }
+.portfolio-hero h1 { font: 400 clamp(36px, 5.7vw, 66px)/1.1 var(--font-serif); margin-bottom: 14px; }
+.portfolio-hero p { font-size: clamp(13px, 1.7vw, 16px); }
+.portfolio-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; padding: 20px 5%; border-bottom: 1px solid #e9e0d0; background: #f5f0e6; }
+.portfolio-tabs a { font-size: 12px; letter-spacing: .8px; text-transform: uppercase; border-bottom: 2px solid transparent; padding: 5px 0; }
+.portfolio-tabs a[aria-current="page"] { border-color: #9b7534; color: #785a23; }
+.portfolio-section { max-width: 1320px; margin: 0 auto; padding: 60px 6% 10px; }
+.portfolio-section-heading { border-bottom: 1px solid #dcd1bc; margin-bottom: 24px; padding-bottom: 12px; }
+.portfolio-section h2, .portfolio-contact h2 { font: 400 clamp(30px, 4vw, 43px)/1.2 var(--font-serif); }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; gap: 24px; }
+.work-grid:empty { display: none; }
+.work-card { min-width: 0; background: #fff; border: 1px solid #eae1d4; overflow: hidden; }
+.photo-link { display: block; aspect-ratio: 4/5; overflow: hidden; cursor: zoom-in; }
+.photo-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.photo-link:hover img { transform: scale(1.04); }
+.work-card figcaption, .work-card h3 { padding: 14px 16px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.video-frame { display: grid; place-items: center; background: #111; aspect-ratio: 16/9; }
+.video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; object-fit: contain; }
+.empty-gallery { background: #f5f0e6; color: var(--text-muted); text-align: center; padding: 26px; margin-bottom: 18px; }
+.portfolio-contact { margin-top: 60px; background: #f5f0e6; padding: 46px 6%; text-align: center; }
+.portfolio-contact h2 { margin-bottom: 20px; }
+.portfolio-footer { margin: 0; padding: 25px 6%; text-align: center; border-top: 1px solid #e9e0d0; }
+.portfolio-page :focus-visible { outline: 3px solid #987334; outline-offset: 3px; }
+.photo-dialog { position: fixed; inset: 0; margin: auto; border: 0; padding: 0; max-width: 92vw; max-height: 90vh; overflow: visible; background: transparent; }
+.photo-dialog::backdrop { background: rgba(0,0,0,.88); }
+.photo-dialog img { display: block; max-width: 92vw; max-height: 85vh; width: auto; height: auto; object-fit: contain; }
+.photo-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1c1c1c; font-size: 26px; cursor: pointer; }
+@media (max-width: 600px) {
+    .portfolio-header { flex-wrap: wrap; gap: 8px; padding: 12px 5%; }
+    .portfolio-header .logo { font-size: 22px; letter-spacing: 1.5px; }
+    .portfolio-header .logo span { font-size: 9px; letter-spacing: 1px; }
+    .portfolio-back { font-size: 10px; }
+    .portfolio-section { padding: 36px 5% 8px; }
+    .work-grid { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .photo-link img { transition: none; }
+}
