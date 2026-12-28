@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events Coverage | Alens Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="videos/events-background.jpg" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="portfolio.css">
@@ -27,6 +30,7 @@
         }
     </style>
     <script src="portfolio.js" defer></script>
+    <script src="speed.js" defer></script>
 </head>
 <body class="portfolio-page events-page">
     <header class="portfolio-header">
@@ -62,6 +66,31 @@
                 if (motion.matches) { video.removeAttribute('autoplay'); video.pause(); }
                 else play();
                 if (motion.addEventListener) motion.addEventListener('change', e => { if (e.matches) video.pause(); });
+                // Stop decoding the looping banner while it cannot be seen.
+                // A manual pause is never overridden.
+                if ('IntersectionObserver' in window) {
+                    let inView = true;
+                    let resumeWhenVisible = false;
+                    function updateVisibility() {
+                        if (!inView || document.hidden) {
+                            if (!video.paused) {
+                                resumeWhenVisible = true;
+                                video.pause();
+                            }
+                        } else if (resumeWhenVisible) {
+                            resumeWhenVisible = false;
+                            if (!motion.matches) play();
+                        }
+                    }
+                    const observer = new IntersectionObserver(entries => {
+                        inView = entries[0].isIntersecting;
+                        updateVisibility();
+                    });
+                    observer.observe(video);
+                    document.addEventListener('visibilitychange', updateVisibility);
+                    video.addEventListener('play', updateVisibility);
+                    toggle.addEventListener('click', () => { resumeWhenVisible = false; });
+                }
                 toggle.hidden = false;
                 sync();
             })();
@@ -97,142 +126,142 @@
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01472.webp" aria-label="View full photo: Clergy gathered at the outdoor prayer altar">
-                        <img src="images/events/DSC01472.webp" alt="Clergy gathered at the outdoor prayer altar" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01472.webp" alt="Clergy gathered at the outdoor prayer altar" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01474.webp" aria-label="View full photo: Prayer readings beside a wooden cross">
-                        <img src="images/events/DSC01474.webp" alt="Prayer readings beside a wooden cross" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01474.webp" alt="Prayer readings beside a wooden cross" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01483.webp" aria-label="View full photo: Ceremonial prayer with clergy and a cross">
-                        <img src="images/events/DSC01483.webp" alt="Ceremonial prayer with clergy and a cross" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01483.webp" alt="Ceremonial prayer with clergy and a cross" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01497.webp" aria-label="View full photo: Clergy gathered for a service at the altar">
-                        <img src="images/events/DSC01497.webp" alt="Clergy gathered for a service at the altar" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01497.webp" alt="Clergy gathered for a service at the altar" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01504.webp" aria-label="View full photo: Prayer ceremony in front of the church shrine">
-                        <img src="images/events/DSC01504.webp" alt="Prayer ceremony in front of the church shrine" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01504.webp" alt="Prayer ceremony in front of the church shrine" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01508.webp" aria-label="View full photo: Full view of the shrine and gathered clergy">
-                        <img src="images/events/DSC01508.webp" alt="Full view of the shrine and gathered clergy" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01508.webp" alt="Full view of the shrine and gathered clergy" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01516.webp" aria-label="View full photo: Clergy holding crosses during the ceremony">
-                        <img src="images/events/DSC01516.webp" alt="Clergy holding crosses during the ceremony" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01516.webp" alt="Clergy holding crosses during the ceremony" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01551.webp" aria-label="View full photo: Wooden cross raised beneath the ceremonial canopy">
-                        <img src="images/events/DSC01551.webp" alt="Wooden cross raised beneath the ceremonial canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01551.webp" alt="Wooden cross raised beneath the ceremonial canopy" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01553.webp" aria-label="View full photo: Close-up of the wooden cross and clergy">
-                        <img src="images/events/DSC01553.webp" alt="Close-up of the wooden cross and clergy" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01553.webp" alt="Close-up of the wooden cross and clergy" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01580.webp" aria-label="View full photo: Clergy participating in prayers beneath the canopy">
-                        <img src="images/events/DSC01580.webp" alt="Clergy participating in prayers beneath the canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01580.webp" alt="Clergy participating in prayers beneath the canopy" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01601.webp" aria-label="View full photo: Portrait of a clergyman holding an ornate cross">
-                        <img src="images/events/DSC01601.webp" alt="Portrait of a clergyman holding an ornate cross" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01601.webp" alt="Portrait of a clergyman holding an ornate cross" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01610.webp" aria-label="View full photo: Ceremonial procession with an ornate staff and cross">
-                        <img src="images/events/DSC01610.webp" alt="Ceremonial procession with an ornate staff and cross" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01610.webp" alt="Ceremonial procession with an ornate staff and cross" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01611.webp" aria-label="View full photo: Clergyman offering a blessing to an attendee">
-                        <img src="images/events/DSC01611.webp" alt="Clergyman offering a blessing to an attendee" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01611.webp" alt="Clergyman offering a blessing to an attendee" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01623.webp" aria-label="View full photo: Group portrait of the clergy outside the shrine">
-                        <img src="images/events/DSC01623.webp" alt="Group portrait of the clergy outside the shrine" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC01623.webp" alt="Group portrait of the clergy outside the shrine" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02411.webp" aria-label="View full photo: Clergy and altar servers gathered for a group portrait">
-                        <img src="images/events/DSC02411.webp" alt="Clergy and altar servers gathered for a group portrait" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02411.webp" alt="Clergy and altar servers gathered for a group portrait" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02418.webp" aria-label="View full photo: Group portrait of clergy and church event attendees">
-                        <img src="images/events/DSC02418.webp" alt="Group portrait of clergy and church event attendees" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02418.webp" alt="Group portrait of clergy and church event attendees" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02431.webp" aria-label="View full photo: Portrait of clergy with two attendees">
-                        <img src="images/events/DSC02431.webp" alt="Portrait of clergy with two attendees" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02431.webp" alt="Portrait of clergy with two attendees" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02435.webp" aria-label="View full photo: Group portrait of parishioners and clergy">
-                        <img src="images/events/DSC02435.webp" alt="Group portrait of parishioners and clergy" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02435.webp" alt="Group portrait of parishioners and clergy" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02446.webp" aria-label="View full photo: Speaker addressing the gathering with a microphone">
-                        <img src="images/events/DSC02446.webp" alt="Speaker addressing the gathering with a microphone" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02446.webp" alt="Speaker addressing the gathering with a microphone" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02455.webp" aria-label="View full photo: Clergy walking through the church congregation">
-                        <img src="images/events/DSC02455.webp" alt="Clergy walking through the church congregation" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02455.webp" alt="Clergy walking through the church congregation" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02462.webp" aria-label="View full photo: Seated portrait of a clergyman in black and red robes">
-                        <img src="images/events/DSC02462.webp" alt="Seated portrait of a clergyman in black and red robes" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02462.webp" alt="Seated portrait of a clergyman in black and red robes" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02467.webp" aria-label="View full photo: Close portrait of a seated clergyman">
-                        <img src="images/events/DSC02467.webp" alt="Close portrait of a seated clergyman" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02467.webp" alt="Close portrait of a seated clergyman" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02475.webp" aria-label="View full photo: Clergy and invited guests standing before the gathering">
-                        <img src="images/events/DSC02475.webp" alt="Clergy and invited guests standing before the gathering" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02475.webp" alt="Clergy and invited guests standing before the gathering" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02479.webp" aria-label="View full photo: Choir members singing at microphones">
-                        <img src="images/events/DSC02479.webp" alt="Choir members singing at microphones" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02479.webp" alt="Choir members singing at microphones" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02483.webp" aria-label="View full photo: Congregation gathered inside the church">
-                        <img src="images/events/DSC02483.webp" alt="Congregation gathered inside the church" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02483.webp" alt="Congregation gathered inside the church" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02488.webp" aria-label="View full photo: Clergyman speaking from the lectern">
-                        <img src="images/events/DSC02488.webp" alt="Clergyman speaking from the lectern" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02488.webp" alt="Clergyman speaking from the lectern" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02517.webp" aria-label="View full photo: Clergyman addressing the congregation at a wooden lectern">
-                        <img src="images/events/DSC02517.webp" alt="Clergyman addressing the congregation at a wooden lectern" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02517.webp" alt="Clergyman addressing the congregation at a wooden lectern" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC02544.webp" aria-label="View full photo: Ceremonial lighting of the traditional brass lamp">
-                        <img src="images/events/DSC02544.webp" alt="Ceremonial lighting of the traditional brass lamp" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/DSC02544.webp" alt="Ceremonial lighting of the traditional brass lamp" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
             </div>
@@ -243,187 +272,187 @@
             <div class="work-grid event-photo-grid">
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01628.webp" aria-label="View full photo: Decorated Adoor St. Mary's Church exterior">
-                        <img src="images/events/highlights/DSC01628.webp" alt="Decorated Adoor St. Mary's Church exterior" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01628.webp" alt="Decorated Adoor St. Mary's Church exterior" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01702.webp" aria-label="View full photo: Traditional chenda drummers at the evening celebration">
-                        <img src="images/events/highlights/DSC01702.webp" alt="Traditional chenda drummers at the evening celebration" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01702.webp" alt="Traditional chenda drummers at the evening celebration" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01706.webp" aria-label="View full photo: Procession participants carrying ornate crosses">
-                        <img src="images/events/highlights/DSC01706.webp" alt="Procession participants carrying ornate crosses" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01706.webp" alt="Procession participants carrying ornate crosses" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01711.webp" aria-label="View full photo: Candlelight procession gathering at the church">
-                        <img src="images/events/highlights/DSC01711.webp" alt="Candlelight procession gathering at the church" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01711.webp" alt="Candlelight procession gathering at the church" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01715.webp" aria-label="View full photo: Parishioners carrying candles and red banners">
-                        <img src="images/events/highlights/DSC01715.webp" alt="Parishioners carrying candles and red banners" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01715.webp" alt="Parishioners carrying candles and red banners" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01717.webp" aria-label="View full photo: Illuminated church roof and festive streamers">
-                        <img src="images/events/highlights/DSC01717.webp" alt="Illuminated church roof and festive streamers" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01717.webp" alt="Illuminated church roof and festive streamers" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01724.webp" aria-label="View full photo: Incense bearer beneath the ceremonial canopy">
-                        <img src="images/events/highlights/DSC01724.webp" alt="Incense bearer beneath the ceremonial canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01724.webp" alt="Incense bearer beneath the ceremonial canopy" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01733.webp" aria-label="View full photo: Church exterior glowing with festive lights">
-                        <img src="images/events/highlights/DSC01733.webp" alt="Church exterior glowing with festive lights" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01733.webp" alt="Church exterior glowing with festive lights" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01736.webp" aria-label="View full photo: Illuminated church shrine at night">
-                        <img src="images/events/highlights/DSC01736.webp" alt="Illuminated church shrine at night" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01736.webp" alt="Illuminated church shrine at night" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01755.webp" aria-label="View full photo: Candlelight procession along the road">
-                        <img src="images/events/highlights/DSC01755.webp" alt="Candlelight procession along the road" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01755.webp" alt="Candlelight procession along the road" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01803.webp" aria-label="View full photo: Priest carrying a golden devotional icon beneath the canopy">
-                        <img src="images/events/highlights/DSC01803.webp" alt="Priest carrying a golden devotional icon beneath the canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01803.webp" alt="Priest carrying a golden devotional icon beneath the canopy" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01816.webp" aria-label="View full photo: Evening procession gathering for prayer beside ornate crosses">
-                        <img src="images/events/highlights/DSC01816.webp" alt="Evening procession gathering for prayer beside ornate crosses" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01816.webp" alt="Evening procession gathering for prayer beside ornate crosses" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01831.webp" aria-label="View full photo: Illuminated depiction of Mary and child">
-                        <img src="images/events/highlights/DSC01831.webp" alt="Illuminated depiction of Mary and child" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01831.webp" alt="Illuminated depiction of Mary and child" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01894.webp" aria-label="View full photo: Priest holding a golden devotional icon">
-                        <img src="images/events/highlights/DSC01894.webp" alt="Priest holding a golden devotional icon" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01894.webp" alt="Priest holding a golden devotional icon" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01906.webp" aria-label="View full photo: Incense during prayers before the decorated altar">
-                        <img src="images/events/highlights/DSC01906.webp" alt="Incense during prayers before the decorated altar" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01906.webp" alt="Incense during prayers before the decorated altar" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01907.webp" aria-label="View full photo: Indoor prayer and incense ceremony">
-                        <img src="images/events/highlights/DSC01907.webp" alt="Indoor prayer and incense ceremony" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01907.webp" alt="Indoor prayer and incense ceremony" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01930.webp" aria-label="View full photo: Traditional drummers performing before the crowd">
-                        <img src="images/events/highlights/DSC01930.webp" alt="Traditional drummers performing before the crowd" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01930.webp" alt="Traditional drummers performing before the crowd" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01938.webp" aria-label="View full photo: Parish gathering around the evening performance">
-                        <img src="images/events/highlights/DSC01938.webp" alt="Parish gathering around the evening performance" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC01938.webp" alt="Parish gathering around the evening performance" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02623.webp" aria-label="View full photo: Traditional stick dance under evening lights">
-                        <img src="images/events/highlights/DSC02623.webp" alt="Traditional stick dance under evening lights" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02623.webp" alt="Traditional stick dance under evening lights" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02624.webp" aria-label="View full photo: Traditional stick dancers performing in a circle">
-                        <img src="images/events/highlights/DSC02624.webp" alt="Traditional stick dancers performing in a circle" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02624.webp" alt="Traditional stick dancers performing in a circle" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02631.webp" aria-label="View full photo: Cultural dancers in front of the illuminated stage">
-                        <img src="images/events/highlights/DSC02631.webp" alt="Cultural dancers in front of the illuminated stage" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02631.webp" alt="Cultural dancers in front of the illuminated stage" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02632.webp" aria-label="View full photo: Traditional dance group performing with sticks">
-                        <img src="images/events/highlights/DSC02632.webp" alt="Traditional dance group performing with sticks" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02632.webp" alt="Traditional dance group performing with sticks" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02648.webp" aria-label="View full photo: Ceremonial recognition during the evening program">
-                        <img src="images/events/highlights/DSC02648.webp" alt="Ceremonial recognition during the evening program" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02648.webp" alt="Ceremonial recognition during the evening program" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02664.webp" aria-label="View full photo: Traditional group dance around the ceremonial lamp">
-                        <img src="images/events/highlights/DSC02664.webp" alt="Traditional group dance around the ceremonial lamp" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02664.webp" alt="Traditional group dance around the ceremonial lamp" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02671.webp" aria-label="View full photo: Cultural dance performance with the audience in the background">
-                        <img src="images/events/highlights/DSC02671.webp" alt="Cultural dance performance with the audience in the background" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02671.webp" alt="Cultural dance performance with the audience in the background" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02676.webp" aria-label="View full photo: Evening stage address with microphones">
-                        <img src="images/events/highlights/DSC02676.webp" alt="Evening stage address with microphones" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02676.webp" alt="Evening stage address with microphones" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02685.webp" aria-label="View full photo: Speakers facing the assembled audience">
-                        <img src="images/events/highlights/DSC02685.webp" alt="Speakers facing the assembled audience" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02685.webp" alt="Speakers facing the assembled audience" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02692.webp" aria-label="View full photo: Solo vocalist performing on stage">
-                        <img src="images/events/highlights/DSC02692.webp" alt="Solo vocalist performing on stage" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02692.webp" alt="Solo vocalist performing on stage" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02700.webp" aria-label="View full photo: Singer performing during the evening concert">
-                        <img src="images/events/highlights/DSC02700.webp" alt="Singer performing during the evening concert" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02700.webp" alt="Singer performing during the evening concert" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02729.webp" aria-label="View full photo: Singers and musicians on the illuminated stage">
-                        <img src="images/events/highlights/DSC02729.webp" alt="Singers and musicians on the illuminated stage" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02729.webp" alt="Singers and musicians on the illuminated stage" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02744.webp" aria-label="View full photo: Live band performing under colorful stage lighting">
-                        <img src="images/events/highlights/DSC02744.webp" alt="Live band performing under colorful stage lighting" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02744.webp" alt="Live band performing under colorful stage lighting" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02759.webp" aria-label="View full photo: Vocalist sharing a joyful moment with a guest">
-                        <img src="images/events/highlights/DSC02759.webp" alt="Vocalist sharing a joyful moment with a guest" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02759.webp" alt="Vocalist sharing a joyful moment with a guest" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02774.webp" aria-label="View full photo: Audience gathering and dancing near the stage">
-                        <img src="images/events/highlights/DSC02774.webp" alt="Audience gathering and dancing near the stage" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02774.webp" alt="Audience gathering and dancing near the stage" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02775.webp" aria-label="View full photo: Audience enjoying the concert under green lighting">
-                        <img src="images/events/highlights/DSC02775.webp" alt="Audience enjoying the concert under green lighting" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02775.webp" alt="Audience enjoying the concert under green lighting" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02847.webp" aria-label="View full photo: Performers together on the stage runway">
-                        <img src="images/events/highlights/DSC02847.webp" alt="Performers together on the stage runway" width="1365" height="2048" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02847.webp" alt="Performers together on the stage runway" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02859.webp" aria-label="View full photo: Singer performing for a cheering crowd">
-                        <img src="images/events/highlights/DSC02859.webp" alt="Singer performing for a cheering crowd" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02859.webp" alt="Singer performing for a cheering crowd" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC02922.webp" aria-label="View full photo: Performers greeting the audience at the concert finale">
-                        <img src="images/events/highlights/DSC02922.webp" alt="Performers greeting the audience at the concert finale" width="2048" height="1365" loading="lazy" decoding="async">
+                        <img src="images/events/highlights/DSC02922.webp" alt="Performers greeting the audience at the concert finale" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
                     </a>
                 </figure>
             </div>

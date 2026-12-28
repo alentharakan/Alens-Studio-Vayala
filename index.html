@@ -5,10 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alens Studio | Luxury Wedding Photography & Films</title>
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=1800&amp;q=80" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Link External CSS -->
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/jpeg" href="Alens-Studio-Logo1.jpg">
+    <script src="speed.js" defer></script>
 </head>
 <body>
 
@@ -65,7 +70,7 @@
         <p>Experience the music, emotion, and joy of your wedding day crafted in high-definition cinematic storytelling.</p>
 
         <div class="video-wrapper">
-            <video autoplay muted loop playsinline controls poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
                 <source src="wedding-film.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
@@ -81,7 +86,7 @@
 
         <div class="services-grid">
             <a class="service-box" href="photography.html">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Wedding Photography">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Wedding Photography">
                 <div class="service-overlay">
                     <h3>Wedding Photography</h3>
                     <p>Traditional, Candid & Cinematic Coverage for Weddings & Events.</p>
@@ -89,7 +94,7 @@
             </a>
 
             <a class="service-box" href="videography.html">
-                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="Cinematic Films">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="Cinematic Films">
                 <div class="service-overlay">
                     <h3>Cinematic Films</h3>
                     <p>Cinematic wedding films, baptism photography &amp; films.</p>
@@ -97,7 +102,7 @@
             </a>
 
             <div class="service-box" onclick="window.open('https://www.youtube.com/@alensjose/streams', '_blank')">
-                <img src="https://nuptials.blog/cdn-cgi/imagedelivery/-1mM3-pj9KZORxpIu-R9oA/71325efa-0142-41d3-97ed-1418284f8200/f=auto,w=1500,metadata=none,fit=contain" alt="HD Live Streams">
+                <img loading="lazy" decoding="async" src="https://nuptials.blog/cdn-cgi/imagedelivery/-1mM3-pj9KZORxpIu-R9oA/71325efa-0142-41d3-97ed-1418284f8200/f=auto,w=1500,metadata=none,fit=contain" alt="HD Live Streams">
                 <div class="service-overlay">
                     <h3>HD Live Streams</h3>
                     <p>High-definition multi-camera live streaming for family & friends worldwide.</p>
@@ -105,7 +110,7 @@
             </div>
 
             <a class="service-box" href="events.html">
-                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Events Coverage">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Events Coverage">
                 <div class="service-overlay">
                     <h3>Events Coverage</h3>
                     <p>Engagements, Birthdays, Anniversaries, Corporate & Cultural Functions.</p>
@@ -181,6 +186,6 @@
     </section>
 
     <!-- Link External JavaScript -->
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
