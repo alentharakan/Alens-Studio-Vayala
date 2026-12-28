@@ -538,3 +538,7 @@ footer {
     to { opacity: 1; }
 }
 }
+
+/* Portfolio service links: keyboard-accessible, same visual design */
+.service-box[href] { display: block; cursor: pointer; }
+.service-box[href]:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 4px; }
