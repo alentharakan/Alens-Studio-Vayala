@@ -3,132 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videography, Modelling &amp; Promo Reels | Alens Studio</title>
+    <title>Baptism Photography &amp; Films | Alens Studio</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="icon" type="image/jpeg" href="Alens-Studio-Logo1.jpg">
     <style>
-        .videography-page .portfolio-cover { pointer-events: none; }
-        .background-video-toggle {
-            position: absolute; right: 18px; bottom: 16px;
-            color: #fff; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.7);
-            padding: 8px 13px; font: 500 12px var(--font-sans); cursor: pointer;
-            border-radius: 2px; z-index: 1;
+        .baptism-page .portfolio-cover { object-position: center 40%; }
+        .baptism-film { max-width: 960px; margin-inline: auto; }
+        .baptism-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .baptism-photo-grid .photo-link { aspect-ratio: auto; }
+        .baptism-photo-grid .photo-link img { width: 100%; height: auto; object-fit: contain; }
+        .baptism-photo-grid .baptism-album { grid-column: span 2; }
+        @media (max-width: 850px) {
+            .baptism-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .baptism-photo-grid .baptism-album { grid-column: span 1; }
         }
-        .background-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        @media (max-width: 600px) {
+            .baptism-photo-grid { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
     <script src="portfolio.js" defer></script>
 </head>
-<body class="portfolio-page videography-page">
+<body class="portfolio-page baptism-page">
     <header class="portfolio-header">
         <a href="index.html" class="logo">Alens Studio<span>Wedding Photography &amp; Films</span></a>
         <a class="portfolio-back" href="index.html#services">&larr; Back to Services</a>
     </header>
     <main>
-        <!-- VIDEOGRAPHY BACKGROUND VIDEO: replace the source and poster here to change the banner. -->
         <section class="portfolio-hero">
-            <video class="portfolio-cover" id="videography-bg" autoplay muted loop playsinline preload="metadata"
-                poster="videos/videography-background.jpg?v=3" aria-hidden="true">
-                <source src="videos/videography-background.mp4?v=3" type="video/mp4">
-            </video>
+            <img class="portfolio-cover" src="images/baptism/baptism-poster.jpg" alt="" aria-hidden="true">
             <div class="portfolio-hero-text">
-                <h1>Videography, Modelling &amp; Promo Reels</h1>
-                <p>Wedding films, modelling portfolios and creative short-form videos.</p>
+                <h1>Baptism Photography &amp; Films</h1>
+                <p>Capturing little blessings, precious family moments and the joy of a special day.</p>
             </div>
-            <button type="button" class="background-video-toggle" id="videography-bg-toggle" aria-controls="videography-bg" hidden>Pause video</button>
         </section>
-        <script>
-            (() => {
-                const video = document.getElementById('videography-bg');
-                const toggle = document.getElementById('videography-bg-toggle');
-                if (!video || !toggle) return;
-                const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-                video.muted = true;
-                function sync() { toggle.textContent = video.paused ? 'Play video' : 'Pause video'; }
-                function play() { video.play().catch(sync); }
-                video.addEventListener('play', sync);
-                video.addEventListener('pause', sync);
-                video.addEventListener('error', () => { toggle.hidden = true; });
-                toggle.addEventListener('click', () => { if (video.paused) play(); else video.pause(); });
-                if (motion.matches) { video.removeAttribute('autoplay'); video.pause(); }
-                else play();
-                if (motion.addEventListener) motion.addEventListener('change', e => { if (e.matches) video.pause(); });
-                toggle.hidden = false;
-                sync();
-            })();
-        </script>
         <nav class="portfolio-tabs" aria-label="Portfolio categories">
             <a href="photography.html">Photography</a>
-            <a href="videography.html" aria-current="page">Films &amp; Reels</a>
+            <a href="videography.html" aria-current="page">Baptism</a>
             <a href="events.html">Events Coverage</a>
         </nav>
         <section class="portfolio-section" aria-labelledby="films">
-            <div class="portfolio-section-heading"><h2 id="films">Wedding Films</h2></div>
-            <div class="work-grid video-grid">
-                <!-- EXISTING HOMEPAGE FILM: replace the source below if you want a different film here. -->
-                <article class="work-card">
-                    <div class="video-frame">
-                        <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
-                            <source src="wedding-film.mp4" type="video/mp4">
-                            Your browser does not support video playback.
-                        </video>
-                    </div>
-                    <h3>Wedding Film</h3>
-                </article>
-            <!-- ADD YOUR YOUTUBE VIDEO HERE: copy this card, remove the comment markers, and replace YOUR_VIDEO_ID.
-            <article class="work-card">
+            <div class="portfolio-section-heading"><h2 id="films">Baptism Film</h2></div>
+            <article class="work-card baptism-film">
                 <div class="video-frame">
-                    <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
-                        title="Your video title" loading="lazy"
-                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                        allowfullscreen></iframe>
-                </div>
-                <h3>Enter your video title</h3>
-            </article>
-            -->
-
-            <!-- ADD YOUR MP4 VIDEO HERE: copy this card, remove the comment markers, and edit the file path.
-            <article class="work-card">
-                <div class="video-frame">
-                    <video controls playsinline preload="metadata">
-                        <source src="videos/wedding-films/video-01.mp4" type="video/mp4">
-                        Your browser does not support video playback.
+                    <video controls playsinline preload="metadata" poster="images/baptism/baptism-poster.jpg" aria-label="Baptism film">
+                        <source src="videos/baptism/baptism-film.mp4" type="video/mp4">
+                        Your browser does not support video playback. <a href="videos/baptism/baptism-film.mp4">Watch the baptism film</a>.
                     </video>
                 </div>
-                <h3>Enter your video title</h3>
             </article>
-            -->
-            </div>
         </section>
-        <section class="portfolio-section" aria-labelledby="reels">
-            <div class="portfolio-section-heading"><h2 id="reels">Modelling &amp; Promo Reels</h2></div>
-            <!-- Remove the following message once you add videos below. -->
-            <p class="empty-gallery">More videos coming soon.</p>
-            <div class="work-grid video-grid">
-            <!-- ADD YOUR YOUTUBE VIDEO HERE: copy this card, remove the comment markers, and replace YOUR_VIDEO_ID.
-            <article class="work-card">
-                <div class="video-frame">
-                    <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
-                        title="Your video title" loading="lazy"
-                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                        allowfullscreen></iframe>
-                </div>
-                <h3>Enter your video title</h3>
-            </article>
-            -->
-
-            <!-- ADD YOUR MP4 VIDEO HERE: copy this card, remove the comment markers, and edit the file path.
-            <article class="work-card">
-                <div class="video-frame">
-                    <video controls playsinline preload="metadata">
-                        <source src="videos/promo-reels/video-01.mp4" type="video/mp4">
-                        Your browser does not support video playback.
-                    </video>
-                </div>
-                <h3>Enter your video title</h3>
-            </article>
-            -->
+        <section class="portfolio-section" aria-labelledby="photos">
+            <div class="portfolio-section-heading"><h2 id="photos">Baptism Photography</h2></div>
+            <div class="work-grid baptism-photo-grid">
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-01.webp" aria-label="View full photo: Smiling baby in a white baptism outfit">
+                        <img src="images/baptism/baptism-01.webp" alt="Smiling baby in a white baptism outfit" width="1445" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card baptism-album">
+                    <a class="photo-link" href="images/baptism/baptism-02.webp" aria-label="View full photo: Baptism album spread with baby portraits and family photographs">
+                        <img src="images/baptism/baptism-02.webp" alt="Baptism album spread with baby portraits and family photographs" width="2048" height="1450" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-03.webp" aria-label="View full photo: Family portrait with a young child">
+                        <img src="images/baptism/baptism-03.webp" alt="Family portrait with a young child" width="1366" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-04.webp" aria-label="View full photo: Baby in a blue baptism outfit held by an adult">
+                        <img src="images/baptism/baptism-04.webp" alt="Baby in a blue baptism outfit held by an adult" width="853" height="1280" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-05.webp" aria-label="View full photo: Close-up portrait of a baby in a blue bow tie">
+                        <img src="images/baptism/baptism-05.webp" alt="Close-up portrait of a baby in a blue bow tie" width="676" height="1280" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-06.webp" aria-label="View full photo: Family portrait with baby inside the church">
+                        <img src="images/baptism/baptism-06.webp" alt="Family portrait with baby inside the church" width="1366" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-07.webp" aria-label="View full photo: Smiling baby in a blue baptism outfit">
+                        <img src="images/baptism/baptism-07.webp" alt="Smiling baby in a blue baptism outfit" width="1366" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/baptism/baptism-08.webp" aria-label="View full photo: Baby portrait in soft natural light">
+                        <img src="images/baptism/baptism-08.webp" alt="Baby portrait in soft natural light" width="1366" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
             </div>
         </section>
         <section class="portfolio-contact">
