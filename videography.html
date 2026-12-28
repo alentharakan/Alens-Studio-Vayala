@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videography, Modelling &amp; Promo Reels | Alens Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="icon" type="image/jpeg" href="Alens-Studio-Logo1.jpg">
+    <script src="portfolio.js" defer></script>
+</head>
+<body class="portfolio-page">
+    <header class="portfolio-header">
+        <a href="index.html" class="logo">Alens Studio<span>Wedding Photography &amp; Films</span></a>
+        <a class="portfolio-back" href="index.html#services">&larr; Back to Services</a>
+    </header>
+    <main>
+        <!-- ADD YOUR COVER PHOTO HERE: replace the src with your own cover image. -->
+        <section class="portfolio-hero">
+            <img class="portfolio-cover" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="">
+            <div class="portfolio-hero-text">
+                <h1>Videography, Modelling &amp; Promo Reels</h1>
+                <p>Wedding films, modelling portfolios and creative short-form videos.</p>
+            </div>
+        </section>
+        <nav class="portfolio-tabs" aria-label="Portfolio categories">
+            <a href="photography.html">Photography</a>
+            <a href="videography.html" aria-current="page">Films &amp; Reels</a>
+            <a href="events.html">Events Coverage</a>
+        </nav>
+        <section class="portfolio-section" aria-labelledby="films">
+            <div class="portfolio-section-heading"><h2 id="films">Wedding Films</h2></div>
+            <div class="work-grid video-grid">
+                <!-- EXISTING HOMEPAGE FILM: replace the source below if you want a different film here. -->
+                <article class="work-card">
+                    <div class="video-frame">
+                        <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
+                            <source src="wedding-film.mp4" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                    </div>
+                    <h3>Wedding Film</h3>
+                </article>
+            <!-- ADD YOUR YOUTUBE VIDEO HERE: copy this card, remove the comment markers, and replace YOUR_VIDEO_ID.
+            <article class="work-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
+                        title="Your video title" loading="lazy"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                        allowfullscreen></iframe>
+                </div>
+                <h3>Enter your video title</h3>
+            </article>
+            -->
+
+            <!-- ADD YOUR MP4 VIDEO HERE: copy this card, remove the comment markers, and edit the file path.
+            <article class="work-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/wedding-films/video-01.mp4" type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+                <h3>Enter your video title</h3>
+            </article>
+            -->
+            </div>
+        </section>
+        <section class="portfolio-section" aria-labelledby="reels">
+            <div class="portfolio-section-heading"><h2 id="reels">Modelling &amp; Promo Reels</h2></div>
+            <!-- Remove the following message once you add videos below. -->
+            <p class="empty-gallery">More videos coming soon.</p>
+            <div class="work-grid video-grid">
+            <!-- ADD YOUR YOUTUBE VIDEO HERE: copy this card, remove the comment markers, and replace YOUR_VIDEO_ID.
+            <article class="work-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
+                        title="Your video title" loading="lazy"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                        allowfullscreen></iframe>
+                </div>
+                <h3>Enter your video title</h3>
+            </article>
+            -->
+
+            <!-- ADD YOUR MP4 VIDEO HERE: copy this card, remove the comment markers, and edit the file path.
+            <article class="work-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="metadata">
+                        <source src="videos/promo-reels/video-01.mp4" type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+                <h3>Enter your video title</h3>
+            </article>
+            -->
+            </div>
+        </section>
+        <section class="portfolio-contact">
+            <h2>Let's capture your next occasion.</h2>
+            <a href="index.html#contact" class="btn-luxury btn-dark">Book Your Date</a>
+        </section>
+    </main>
+    <footer class="portfolio-footer">&copy; 2026 Alens Studio. All Rights Reserved.</footer>
+    <dialog class="photo-dialog" aria-label="Photo preview">
+        <button class="photo-close" type="button" aria-label="Close photo preview">&times;</button>
+        <img alt="">
+    </dialog>
+</body>
+</html>
