@@ -13,10 +13,10 @@ The three cards on the homepage now navigate in the same tab to `photography.htm
 
 ## Add your videos
 
-1. Edit `videography.html` (baptism photography and films) or `events.html` (event highlights).
+1. Edit `videography.html` (wedding films and baptism photography & films) or `events.html` (event highlights).
 2. Find **ADD YOUR YOUTUBE VIDEO HERE**. Copy the example card, remove the enclosing comment markers, and replace `YOUR_VIDEO_ID` with the YouTube ID, not the full watch URL. For a Shorts link, use the ID after `/shorts/`.
 3. Alternatively, for a small MP4, upload it to the appropriate `videos/` folder and use **ADD YOUR MP4 VIDEO HERE**. Update the source path and title. For larger files, prefer YouTube.
 4. Remove the “More videos coming soon” sentence after adding real work.
 5. Commit the changes.
 
-All file names and paths are case-sensitive on GitHub Pages. Use your own media or media you have permission to publish. Demo photos reuse the existing site's stock imagery; they are not represented as Alens Studio's actual work. The wedding film remains on the homepage; the baptism page contains its own film followed by the photo gallery.
+All file names and paths are case-sensitive on GitHub Pages. Use your own media or media you have permission to publish. Demo photos reuse the existing site's stock imagery; they are not represented as Alens Studio's actual work. The videography page retains its wedding film, followed by the baptism film and photo gallery.
