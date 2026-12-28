@@ -17,6 +17,14 @@
             border-radius: 2px; z-index: 1;
         }
         .background-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        /* Preserve the full framing of landscape and portrait event photographs. */
+        .event-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .event-photo-grid .photo-link { aspect-ratio: 3 / 2; background: #f5f0e6; }
+        .event-photo-grid .photo-link img { object-fit: contain; }
+        .event-photo-grid .photo-link:hover img { transform: none; }
+        @media (max-width: 650px) {
+            .event-photo-grid { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
     <script src="portfolio.js" defer></script>
 </head>
@@ -65,22 +73,98 @@
         </nav>
         <section class="portfolio-section" aria-labelledby="photos">
             <div class="portfolio-section-heading"><h2 id="photos">Event Photography</h2></div>
-            <div class="work-grid">
-            <figure class="work-card">
-                <!-- ADD YOUR PHOTO HERE: replace BOTH URLs with your photo file path; edit the alt text and caption. -->
-                <a class="photo-link" href="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Sample event photography" loading="lazy">
-                </a>
-                <figcaption>Demo image — replace with your work</figcaption>
-            </figure>
-            <!-- ADD MORE PHOTOS HERE: copy this figure, remove the comment markers, and edit the file path.
-            <figure class="work-card">
-                <a class="photo-link" href="images/events/photo-01.jpg">
-                    <img src="images/events/photo-01.jpg" alt="Describe your work" loading="lazy">
-                </a>
-                <figcaption>Enter your project name</figcaption>
-            </figure>
-            -->
+            <div class="work-grid event-photo-grid">
+                <!-- ADD MORE EVENT PHOTOS HERE: copy a figure below and update its href, src, alt and dimensions. -->
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01432.webp" aria-label="View full photo: Illuminated church shrine with a red cross">
+                        <img src="images/events/DSC01432.webp" alt="Illuminated church shrine with a red cross" width="1365" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01444.webp" aria-label="View full photo: Clergy and guests gathered for a ceremonial welcome">
+                        <img src="images/events/DSC01444.webp" alt="Clergy and guests gathered for a ceremonial welcome" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01462.webp" aria-label="View full photo: Clergy walking with the procession">
+                        <img src="images/events/DSC01462.webp" alt="Clergy walking with the procession" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01465.webp" aria-label="View full photo: Clergy arriving at the shrine entrance">
+                        <img src="images/events/DSC01465.webp" alt="Clergy arriving at the shrine entrance" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01472.webp" aria-label="View full photo: Clergy gathered at the outdoor prayer altar">
+                        <img src="images/events/DSC01472.webp" alt="Clergy gathered at the outdoor prayer altar" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01474.webp" aria-label="View full photo: Prayer readings beside a wooden cross">
+                        <img src="images/events/DSC01474.webp" alt="Prayer readings beside a wooden cross" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01483.webp" aria-label="View full photo: Ceremonial prayer with clergy and a cross">
+                        <img src="images/events/DSC01483.webp" alt="Ceremonial prayer with clergy and a cross" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01497.webp" aria-label="View full photo: Clergy gathered for a service at the altar">
+                        <img src="images/events/DSC01497.webp" alt="Clergy gathered for a service at the altar" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01504.webp" aria-label="View full photo: Prayer ceremony in front of the church shrine">
+                        <img src="images/events/DSC01504.webp" alt="Prayer ceremony in front of the church shrine" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01508.webp" aria-label="View full photo: Full view of the shrine and gathered clergy">
+                        <img src="images/events/DSC01508.webp" alt="Full view of the shrine and gathered clergy" width="1365" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01516.webp" aria-label="View full photo: Clergy holding crosses during the ceremony">
+                        <img src="images/events/DSC01516.webp" alt="Clergy holding crosses during the ceremony" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01551.webp" aria-label="View full photo: Wooden cross raised beneath the ceremonial canopy">
+                        <img src="images/events/DSC01551.webp" alt="Wooden cross raised beneath the ceremonial canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01553.webp" aria-label="View full photo: Close-up of the wooden cross and clergy">
+                        <img src="images/events/DSC01553.webp" alt="Close-up of the wooden cross and clergy" width="1365" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01580.webp" aria-label="View full photo: Clergy participating in prayers beneath the canopy">
+                        <img src="images/events/DSC01580.webp" alt="Clergy participating in prayers beneath the canopy" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01601.webp" aria-label="View full photo: Portrait of a clergyman holding an ornate cross">
+                        <img src="images/events/DSC01601.webp" alt="Portrait of a clergyman holding an ornate cross" width="1365" height="2048" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01610.webp" aria-label="View full photo: Ceremonial procession with an ornate staff and cross">
+                        <img src="images/events/DSC01610.webp" alt="Ceremonial procession with an ornate staff and cross" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01611.webp" aria-label="View full photo: Clergyman offering a blessing to an attendee">
+                        <img src="images/events/DSC01611.webp" alt="Clergyman offering a blessing to an attendee" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
+                <figure class="work-card">
+                    <a class="photo-link" href="images/events/DSC01623.webp" aria-label="View full photo: Group portrait of the clergy outside the shrine">
+                        <img src="images/events/DSC01623.webp" alt="Group portrait of the clergy outside the shrine" width="2048" height="1365" loading="lazy" decoding="async">
+                    </a>
+                </figure>
             </div>
         </section>
         <section class="portfolio-section" aria-labelledby="videos">
