@@ -44,3 +44,35 @@
     if (document.readyState === 'complete') warmPages();
     else window.addEventListener('load', warmPages, {once: true});
 })();
+
+// Back to top: one small, shared control for all four pages.
+(() => {
+    const whatsapp = document.querySelector('.floating-whatsapp');
+    if (!whatsapp || document.querySelector('.back-to-top')) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'back-to-top';
+    button.hidden = true;
+    button.setAttribute('aria-label', 'Back to top');
+    button.title = 'Back to top';
+    button.textContent = '↑';
+    whatsapp.before(button);
+
+    function updateVisibility() {
+        const hidden = window.scrollY <= 250;
+        if (button.hidden !== hidden) button.hidden = hidden;
+    }
+    button.addEventListener('click', event => {
+        // Keep keyboard focus useful when the button disappears.
+        if (event.detail === 0) {
+            const firstHeaderLink = document.querySelector('header a[href]');
+            firstHeaderLink?.focus({ preventScroll: true });
+        }
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('pageshow', updateVisibility);
+    updateVisibility();
+})();

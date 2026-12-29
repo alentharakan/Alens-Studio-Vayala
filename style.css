@@ -565,3 +565,40 @@ footer {
 @media (max-width: 600px) {
     .floating-whatsapp { width: 50px; height: 50px; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
 }
+
+/* Back to top: aligned above the existing WhatsApp button. */
+.back-to-top {
+    position: fixed;
+    right: calc(max(18px, env(safe-area-inset-right)) + 4px);
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 64px);
+    z-index: 1100;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #cab594;
+    border-radius: 50%;
+    background: #8d714f;
+    color: #fff;
+    font: 400 25px/1 Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .18);
+    transition: background-color .2s ease, transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+    .back-to-top:hover { background: #685236; transform: translateY(-2px); }
+}
+@media (max-width: 600px) {
+    .back-to-top {
+        right: calc(max(14px, env(safe-area-inset-right)) + 2px);
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+    .back-to-top:hover { transform: none; }
+}
