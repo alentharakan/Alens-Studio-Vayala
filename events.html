@@ -12,7 +12,7 @@
     <link rel="preload" as="image" href="videos/events-background.jpg" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="portfolio.css?v=collage-1">
+    <link rel="stylesheet" href="portfolio.css?v=gallery-collage-2">
     <link rel="icon" type="image/png" sizes="192x192" href="alens-studio-a-symbol.png">
     <style>
         .events-page .portfolio-cover { pointer-events: none; }
@@ -32,7 +32,7 @@
             .event-photo-grid { grid-template-columns: minmax(0, 1fr); }
         }
     </style>
-    <script src="portfolio.js" defer></script>
+    <script src="portfolio.js?v=gallery-collage-2" defer></script>
     <script src="speed.js" defer></script>
 </head>
 <body class="portfolio-page events-page">
@@ -103,20 +103,9 @@
             <a href="videography.html">Cinematic Films</a>
             <a href="events.html" aria-current="page">Events Coverage</a>
         </nav>
-        <section class="photo-collage-hero photo-collage-secondary photo-collage-event" aria-labelledby="event-cover-title">
-            <div class="collage-mosaic" aria-hidden="true">
-                <img class="collage-upper" src="images/events/highlights/DSC02664.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" fetchpriority="low">
-                <img class="collage-lower" src="images/events/highlights/DSC02774.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" fetchpriority="low">
-                <img class="collage-feature" src="images/events/highlights/DSC02744.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <div class="collage-copy">
-                <h2 id="event-cover-title">Event Photography</h2>
-                <a class="collage-gallery-link" href="#photos">Explore Gallery <span aria-hidden="true">↓</span></a>
-            </div>
-        </section>
         <section class="portfolio-section" aria-labelledby="photos">
-            <div class="portfolio-section-heading"><h2 id="photos">Event Photo Gallery</h2></div>
-            <div class="work-grid event-photo-grid">
+            <div class="portfolio-section-heading"><h2 id="photos">Event Photography</h2></div>
+            <div class="work-grid event-photo-grid editorial-gallery">
                 <!-- ADD MORE EVENT PHOTOS HERE: copy a figure below and update its href, src, alt and dimensions. -->
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/DSC01432.webp" aria-label="View full photo: Illuminated church shrine with a red cross">
@@ -283,7 +272,7 @@
         <section class="portfolio-section" aria-labelledby="videos">
             <div class="portfolio-section-heading"><h2 id="videos">Event Highlights</h2></div>
             <!-- Add more event highlight photos here. -->
-            <div class="work-grid event-photo-grid">
+            <div class="work-grid event-photo-grid editorial-gallery">
                 <figure class="work-card">
                     <a class="photo-link" href="images/events/highlights/DSC01628.webp" aria-label="View full photo: Decorated Adoor St. Mary's Church exterior">
                         <img src="images/events/highlights/DSC01628.webp" alt="Decorated Adoor St. Mary's Church exterior" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
