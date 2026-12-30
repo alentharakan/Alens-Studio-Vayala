@@ -617,3 +617,25 @@ footer {
         animation-timing-function: ease-in-out;
     }
 }
+
+/* Alens Studio wordmark: replace the initial A with the existing transparent logo. */
+header .logo > span.brand-wordmark {
+    display: flex;
+    align-items: center;
+    gap: .06em;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    white-space: nowrap;
+}
+.logo .brand-lettermark {
+    display: block;
+    width: 1.24em;
+    height: 1.24em;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter: brightness(0);
+    margin-inline-start: -.11em;
+    margin-inline-end: -.07em;
+}
