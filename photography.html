@@ -24,6 +24,14 @@
         @media (max-width: 650px) {
             .photography-grid { grid-template-columns: minmax(0, 1fr); }
         }
+        /* Keep the existing editorial style within each wedding album, with clear breaks between shoots. */
+        .wedding-album-list { display: grid; gap: clamp(24px, 3.5vw, 46px); }
+        .wedding-album { display: grid; min-width: 0; gap: 10px; }
+        .wedding-album .work-grid { min-width: 0; }
+        @media (max-width: 600px) {
+            .wedding-album-list { gap: 24px; }
+            .wedding-album { gap: 6px; }
+        }
         .baptism-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .baptism-photo-grid .photo-link { aspect-ratio: auto; }
         .baptism-photo-grid .photo-link img { width: 100%; height: auto; object-fit: contain; }
@@ -60,94 +68,135 @@
         </nav>
         <section class="portfolio-section" aria-labelledby="photos">
             <div class="portfolio-section-heading"><h2 id="photos">Photo Gallery</h2></div>
-            <div class="work-grid photography-grid editorial-gallery">
-                <!-- ADD YOUR PHOTOS HERE: copy a figure below and update both the href and src. -->
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-04.webp" aria-label="View full photo: Outdoor couple portrait album in turquoise and pink">
-                        <img src="images/photography/photo-04.webp" alt="Outdoor couple portrait album in turquoise and pink" width="2048" height="1536" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-05.webp" aria-label="View full photo: Bridal portrait album in a pastel gown">
-                        <img src="images/photography/photo-05.webp" alt="Bridal portrait album in a pastel gown" width="2048" height="1536" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-06.webp" aria-label="View full photo: Couple portrait album in red and burgundy">
-                        <img src="images/photography/photo-06.webp" alt="Couple portrait album in red and burgundy" width="2048" height="1536" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-07.webp" aria-label="View full photo: Groom preparations and family portraits">
-                        <img src="images/photography/photo-07.webp" alt="Groom preparations and family portraits" width="2048" height="1536" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-08.webp" aria-label="View full photo: Engagement couple portraits in monochrome and color">
-                        <img src="images/photography/photo-08.webp" alt="Engagement couple portraits in monochrome and color" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-09.webp" aria-label="View full photo: Ceremony and family album with a couple portrait">
-                        <img src="images/photography/photo-09.webp" alt="Ceremony and family album with a couple portrait" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-10.webp" aria-label="View full photo: Wedding couple portrait album in a pink sari and blue suit">
-                        <img src="images/photography/photo-10.webp" alt="Wedding couple portrait album in a pink sari and blue suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-01.webp" aria-label="View full photo: Couple seated on a wedding stage with studio lighting">
-                        <img src="images/photography/photo-01.webp" alt="Couple seated on a wedding stage with studio lighting" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-17.jpg" aria-label="View full photo: Wedding couple album in a red sari and gold kurta on a floral stage">
-                        <img src="images/photography/photo-17.jpg" alt="Wedding couple album in a red sari and gold kurta on a floral stage" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-14.jpg" aria-label="View full photo: Engagement bridal portraits in a red embroidered dress">
-                        <img src="images/photography/photo-14.jpg" alt="Engagement bridal portraits in a red embroidered dress" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-13.jpg" aria-label="View full photo: Engagement groom portraits in a red shirt and gray waistcoat">
-                        <img src="images/photography/photo-13.jpg" alt="Engagement groom portraits in a red shirt and gray waistcoat" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-15.jpg" aria-label="View full photo: Engagement groom portrait album beside a blue car">
-                        <img src="images/photography/photo-15.jpg" alt="Engagement groom portrait album beside a blue car" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-16.jpg" aria-label="View full photo: Engagement couple portraits in red and gray on a floral stage">
-                        <img src="images/photography/photo-16.jpg" alt="Engagement couple portraits in red and gray on a floral stage" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-02.webp" aria-label="View full photo: Engagement album with venue and individual portraits">
-                        <img src="images/photography/photo-02.webp" alt="Engagement album with venue and individual portraits" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-11.jpg" aria-label="View full photo: Bridal portrait album in a pink embroidered dress beside a white car">
-                        <img src="images/photography/photo-11.jpg" alt="Bridal portrait album in a pink embroidered dress beside a white car" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-03.webp" aria-label="View full photo: Outdoor portraits of a couple in a purple sari and suit">
-                        <img src="images/photography/photo-03.webp" alt="Outdoor portraits of a couple in a purple sari and suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/photography/photo-12.jpg" aria-label="View full photo: Outdoor wedding couple album in a purple sari and navy suit">
-                        <img src="images/photography/photo-12.jpg" alt="Outdoor wedding couple album in a purple sari and navy suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <!-- ADD MORE PHOTOS HERE: copy a figure above; upload the new photo to images/photography/ first. -->
+            <div class="wedding-album-list">
+                <!-- Keep each wedding shoot in its own gallery; never combine unrelated album spreads into one collage. -->
+                <div class="wedding-album" role="group" aria-label="Turquoise and pastel portrait album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-04.webp" aria-label="View full photo: Outdoor couple portrait album in turquoise and pink">
+                                <img src="images/photography/photo-04.webp" alt="Outdoor couple portrait album in turquoise and pink" width="2048" height="1536" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-05.webp" aria-label="View full photo: Bridal portrait album in a pastel gown">
+                                <img src="images/photography/photo-05.webp" alt="Bridal portrait album in a pastel gown" width="2048" height="1536" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Burgundy couple portrait album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-06.webp" aria-label="View full photo: Couple portrait album in red and burgundy">
+                                <img src="images/photography/photo-06.webp" alt="Couple portrait album in red and burgundy" width="2048" height="1536" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Getting-ready and family portraits">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-07.webp" aria-label="View full photo: Groom preparations and family portraits">
+                                <img src="images/photography/photo-07.webp" alt="Groom preparations and family portraits" width="2048" height="1536" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Purple engagement portrait album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-08.webp" aria-label="View full photo: Engagement couple portraits in monochrome and color">
+                                <img src="images/photography/photo-08.webp" alt="Engagement couple portraits in monochrome and color" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Church ceremony and family album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-09.webp" aria-label="View full photo: Ceremony and family album with a couple portrait">
+                                <img src="images/photography/photo-09.webp" alt="Ceremony and family album with a couple portrait" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Pink sari and navy suit portrait album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-10.webp" aria-label="View full photo: Wedding couple portrait album in a pink sari and blue suit">
+                                <img src="images/photography/photo-10.webp" alt="Wedding couple portrait album in a pink sari and blue suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Red and grey engagement album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-14.jpg" aria-label="View full photo: Engagement bridal portraits in a red embroidered dress">
+                                <img src="images/photography/photo-14.jpg" alt="Engagement bridal portraits in a red embroidered dress" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-13.jpg" aria-label="View full photo: Engagement groom portraits in a red shirt and gray waistcoat">
+                                <img src="images/photography/photo-13.jpg" alt="Engagement groom portraits in a red shirt and gray waistcoat" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-15.jpg" aria-label="View full photo: Engagement groom portrait album beside a blue car">
+                                <img src="images/photography/photo-15.jpg" alt="Engagement groom portrait album beside a blue car" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-16.jpg" aria-label="View full photo: Engagement couple portraits in red and gray on a floral stage">
+                                <img src="images/photography/photo-16.jpg" alt="Engagement couple portraits in red and gray on a floral stage" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Red sari and gold kurta stage album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-01.webp" aria-label="View full photo: Couple seated on a wedding stage with studio lighting">
+                                <img src="images/photography/photo-01.webp" alt="Couple seated on a wedding stage with studio lighting" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-17.jpg" aria-label="View full photo: Wedding couple album in a red sari and gold kurta on a floral stage">
+                                <img src="images/photography/photo-17.jpg" alt="Wedding couple album in a red sari and gold kurta on a floral stage" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Pink dress and white car engagement album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-02.webp" aria-label="View full photo: Engagement album with venue and individual portraits">
+                                <img src="images/photography/photo-02.webp" alt="Engagement album with venue and individual portraits" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-11.jpg" aria-label="View full photo: Bridal portrait album in a pink embroidered dress beside a white car">
+                                <img src="images/photography/photo-11.jpg" alt="Bridal portrait album in a pink embroidered dress beside a white car" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="wedding-album" role="group" aria-label="Purple sari and navy suit outdoor wedding album">
+                    <div class="work-grid photography-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-03.webp" aria-label="View full photo: Outdoor portraits of a couple in a purple sari and suit">
+                                <img src="images/photography/photo-03.webp" alt="Outdoor portraits of a couple in a purple sari and suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/photography/photo-12.jpg" aria-label="View full photo: Outdoor wedding couple album in a purple sari and navy suit">
+                                <img src="images/photography/photo-12.jpg" alt="Outdoor wedding couple album in a purple sari and navy suit" width="2048" height="1536" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="portfolio-section" aria-labelledby="baptism-photos">
