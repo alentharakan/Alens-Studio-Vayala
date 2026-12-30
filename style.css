@@ -602,3 +602,18 @@ footer {
     .back-to-top { transition: none; }
     .back-to-top:hover { transform: none; }
 }
+
+/* Smooth page transitions: progressive enhancement for the four portfolio pages.
+   No JS delays, layout changes, or media changes. Remove this block to restore instant navigation. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 250ms;
+        animation-timing-function: ease-in-out;
+    }
+}
