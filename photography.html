@@ -32,6 +32,13 @@
             .wedding-album-list { gap: 24px; }
             .wedding-album { gap: 6px; }
         }
+        .baptism-shoot-list { display: grid; gap: clamp(24px, 3.5vw, 46px); }
+        .baptism-shoot { display: grid; min-width: 0; gap: 10px; }
+        .baptism-shoot .work-grid { min-width: 0; }
+        @media (max-width: 600px) {
+            .baptism-shoot-list { gap: 24px; }
+            .baptism-shoot { gap: 6px; }
+        }
         .baptism-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .baptism-photo-grid .photo-link { aspect-ratio: auto; }
         .baptism-photo-grid .photo-link img { width: 100%; height: auto; object-fit: contain; }
@@ -201,62 +208,178 @@
         </section>
         <section class="portfolio-section" aria-labelledby="baptism-photos">
             <div class="portfolio-section-heading"><h2 id="baptism-photos">Baptism Photography</h2></div>
-            <div class="work-grid baptism-photo-grid editorial-gallery">
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-01.webp" aria-label="View full photo: Smiling baby in a white baptism outfit">
-                        <img src="images/baptism/baptism-01.webp" alt="Smiling baby in a white baptism outfit" width="1445" height="2048" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card baptism-album">
-                    <a class="photo-link" href="images/baptism/baptism-02.webp" aria-label="View full photo: Baptism album spread with baby portraits and family photographs">
-                        <img src="images/baptism/baptism-02.webp" alt="Baptism album spread with baby portraits and family photographs" width="2048" height="1450" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-03.webp" aria-label="View full photo: Family portrait with a young child">
-                        <img src="images/baptism/baptism-03.webp" alt="Family portrait with a young child" width="1366" height="2048" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-04.webp" aria-label="View full photo: Baby in a blue baptism outfit held by an adult">
-                        <img src="images/baptism/baptism-04.webp" alt="Baby in a blue baptism outfit held by an adult" width="853" height="1280" loading="lazy" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-05.webp" aria-label="View full photo: Close-up portrait of a baby in a blue bow tie">
-                        <img src="images/baptism/baptism-05.webp" alt="Close-up portrait of a baby in a blue bow tie" width="676" height="1280" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-06.webp" aria-label="View full photo: Family portrait with baby inside the church">
-                        <img src="images/baptism/baptism-06.webp" alt="Family portrait with baby inside the church" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-07.webp" aria-label="View full photo: Smiling baby in a blue baptism outfit">
-                        <img src="images/baptism/baptism-07.webp" alt="Smiling baby in a blue baptism outfit" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-08.webp" aria-label="View full photo: Baby portrait in soft natural light">
-                        <img src="images/baptism/baptism-08.webp" alt="Baby portrait in soft natural light" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-09.jpg" aria-label="View full photo: Smiling baby in a pale blue floral baptism dress">
-                        <img src="images/baptism/baptism-09.jpg" alt="Smiling baby in a pale blue floral baptism dress" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-10.jpg" aria-label="View full photo: Parents holding their baby in a blue baptism dress">
-                        <img src="images/baptism/baptism-10.jpg" alt="Parents holding their baby in a blue baptism dress" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
-                <figure class="work-card">
-                    <a class="photo-link" href="images/baptism/baptism-11.jpg" aria-label="View full photo: Baby portrait on a white blanket in a floral baptism dress">
-                        <img src="images/baptism/baptism-11.jpg" alt="Baby portrait on a white blanket in a floral baptism dress" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
-                    </a>
-                </figure>
+            <div class="baptism-shoot-list">
+                <!-- Keep each shoot together and preserve the sequence of every supplied photograph. -->
+                <div class="baptism-shoot" role="group" aria-label="Baptism album and family portraits">
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-01.webp" aria-label="View full photo: Smiling baby in a white baptism outfit">
+                                <img src="images/baptism/baptism-01.webp" alt="Smiling baby in a white baptism outfit" width="1445" height="2048" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card baptism-album">
+                            <a class="photo-link" href="images/baptism/baptism-02.webp" aria-label="View full photo: Baptism album spread with baby portraits and family photographs">
+                                <img src="images/baptism/baptism-02.webp" alt="Baptism album spread with baby portraits and family photographs" width="2048" height="1450" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-03.webp" aria-label="View full photo: Family portrait with a young child">
+                                <img src="images/baptism/baptism-03.webp" alt="Family portrait with a young child" width="1366" height="2048" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="baptism-shoot" role="group" aria-label="Blue baptism outfit and church portraits">
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-04.webp" aria-label="View full photo: Baby in a blue baptism outfit held by an adult">
+                                <img src="images/baptism/baptism-04.webp" alt="Baby in a blue baptism outfit held by an adult" width="853" height="1280" loading="lazy" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-05.webp" aria-label="View full photo: Close-up portrait of a baby in a blue bow tie">
+                                <img src="images/baptism/baptism-05.webp" alt="Close-up portrait of a baby in a blue bow tie" width="676" height="1280" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-06.webp" aria-label="View full photo: Family portrait with baby inside the church">
+                                <img src="images/baptism/baptism-06.webp" alt="Family portrait with baby inside the church" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-07.webp" aria-label="View full photo: Smiling baby in a blue baptism outfit">
+                                <img src="images/baptism/baptism-07.webp" alt="Smiling baby in a blue baptism outfit" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-08.webp" aria-label="View full photo: Baby portrait in soft natural light">
+                                <img src="images/baptism/baptism-08.webp" alt="Baby portrait in soft natural light" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="baptism-shoot" role="group" aria-label="Baby portraits, garden family session and church service">
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-12.jpg" aria-label="View full photo: Baby portrait in a pale blue bow tie on a patterned blanket">
+                                <img src="images/baptism/baptism-12.jpg" alt="Baby portrait in a pale blue bow tie on a patterned blanket" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-13.jpg" aria-label="View full photo: Baby in blue suspenders looking to the side">
+                                <img src="images/baptism/baptism-13.jpg" alt="Baby in blue suspenders looking to the side" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-14.jpg" aria-label="View full photo: Garden portrait of a woman holding a baby in red">
+                                <img src="images/baptism/baptism-14.jpg" alt="Garden portrait of a woman holding a baby in red" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-15.jpg" aria-label="View full photo: Outdoor portrait of parents holding their baby">
+                                <img src="images/baptism/baptism-15.jpg" alt="Outdoor portrait of parents holding their baby" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-16.jpg" aria-label="View full photo: Family portrait with baby and grandparents in the garden">
+                                <img src="images/baptism/baptism-16.jpg" alt="Family portrait with baby and grandparents in the garden" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-17.jpg" aria-label="View full photo: Extended family portrait in the garden">
+                                <img src="images/baptism/baptism-17.jpg" alt="Extended family portrait in the garden" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-18.jpg" aria-label="View full photo: Candid garden portrait of a mother lifting her baby">
+                                <img src="images/baptism/baptism-18.jpg" alt="Candid garden portrait of a mother lifting her baby" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-19.jpg" aria-label="View full photo: Parents smiling at their baby in the garden">
+                                <img src="images/baptism/baptism-19.jpg" alt="Parents smiling at their baby in the garden" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-20.jpg" aria-label="View full photo: Father lifting the baby with mother beside him">
+                                <img src="images/baptism/baptism-20.jpg" alt="Father lifting the baby with mother beside him" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-21.jpg" aria-label="View full photo: Garden portrait of a man holding the baby in red">
+                                <img src="images/baptism/baptism-21.jpg" alt="Garden portrait of a man holding the baby in red" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-22.jpg" aria-label="View full photo: Baby in red reflected on a polished floor">
+                                <img src="images/baptism/baptism-22.jpg" alt="Baby in red reflected on a polished floor" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-23.jpg" aria-label="View full photo: Baby dressed in white in the church congregation">
+                                <img src="images/baptism/baptism-23.jpg" alt="Baby dressed in white in the church congregation" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-24.jpg" aria-label="View full photo: Communion during the church service">
+                                <img src="images/baptism/baptism-24.jpg" alt="Communion during the church service" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-25.jpg" aria-label="View full photo: Communion with family members at the altar">
+                                <img src="images/baptism/baptism-25.jpg" alt="Communion with family members at the altar" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-26.jpg" aria-label="View full photo: Outdoor portrait of a man holding the baby in white">
+                                <img src="images/baptism/baptism-26.jpg" alt="Outdoor portrait of a man holding the baby in white" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-27.jpg" aria-label="View full photo: Priest conducting the service at the decorated altar">
+                                <img src="images/baptism/baptism-27.jpg" alt="Priest conducting the service at the decorated altar" width="1366" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-28.jpg" aria-label="View full photo: Guests gathered for the church service">
+                                <img src="images/baptism/baptism-28.jpg" alt="Guests gathered for the church service" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-29.jpg" aria-label="View full photo: Congregation standing together in the church">
+                                <img src="images/baptism/baptism-29.jpg" alt="Congregation standing together in the church" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-30.jpg" aria-label="View full photo: Women and children attending the church service">
+                                <img src="images/baptism/baptism-30.jpg" alt="Women and children attending the church service" width="2048" height="1366" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
+                <div class="baptism-shoot" role="group" aria-label="Pale blue floral dress baptism portraits">
+                    <div class="work-grid baptism-photo-grid editorial-gallery">
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-09.jpg" aria-label="View full photo: Smiling baby in a pale blue floral baptism dress">
+                                <img src="images/baptism/baptism-09.jpg" alt="Smiling baby in a pale blue floral baptism dress" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-10.jpg" aria-label="View full photo: Parents holding their baby in a blue baptism dress">
+                                <img src="images/baptism/baptism-10.jpg" alt="Parents holding their baby in a blue baptism dress" width="1365" height="2048" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                        <figure class="work-card">
+                            <a class="photo-link" href="images/baptism/baptism-11.jpg" aria-label="View full photo: Baby portrait on a white blanket in a floral baptism dress">
+                                <img src="images/baptism/baptism-11.jpg" alt="Baby portrait on a white blanket in a floral baptism dress" width="2048" height="1365" loading="lazy" fetchpriority="low" decoding="async">
+                            </a>
+                        </figure>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="portfolio-contact">
